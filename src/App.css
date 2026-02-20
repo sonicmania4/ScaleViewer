@@ -1,0 +1,744 @@
+/* ============================================================
+   App Layout & Component Styles
+   ============================================================ */
+
+/* --- App Shell --- */
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+    -webkit-app-region: drag;
+}
+
+.app-header * {
+    -webkit-app-region: no-drag;
+}
+
+.header-left {
+    flex-shrink: 0;
+}
+
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--accent-primary);
+    filter: drop-shadow(0 0 8px var(--accent-primary-glow));
+}
+
+.app-logo h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.header-right {
+    flex-shrink: 0;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+}
+
+.control-group select {
+    padding: 6px 28px 6px 12px;
+    font-size: 13px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239590a8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: border-color var(--transition-fast);
+}
+
+.control-group select:hover {
+    border-color: var(--accent-primary);
+}
+
+.control-group select:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--accent-primary-glow);
+}
+
+.control-group select optgroup {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.toggle-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.toggle-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+}
+
+.toggle-btn.active {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    background: rgba(124, 92, 252, 0.1);
+}
+
+.copy-all-btn {
+    padding: 6px 16px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--accent-primary), #9333ea);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.copy-all-btn:hover {
+    filter: brightness(1.15);
+    box-shadow: var(--shadow-glow);
+}
+
+.copy-all-btn:active {
+    transform: scale(0.97);
+}
+
+.lang-btn {
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
+/* Japanese font fallback for better CJK rendering */
+.lang-ja {
+    font-family: 'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+}
+
+/* --- Main Content --- */
+.app-main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Scale Grid --- */
+.scale-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 1200px) {
+    .scale-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .scale-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Scale Card --- */
+.scale-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.scale-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background var(--transition-normal);
+}
+
+.scale-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.scale-card:hover::before {
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.scale-card.selected {
+    background: var(--bg-card-selected);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow), var(--shadow-md);
+}
+
+.scale-card.selected::before {
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-warm));
+}
+
+.card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.key-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.scale-card.selected .key-name {
+    color: var(--accent-secondary);
+}
+
+.scale-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-sm);
+}
+
+.card-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.note-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 32px;
+    padding: 4px 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+}
+
+.scale-card:hover .note-chip {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.note-name {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.note-degree {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.card-chords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.chord-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 32px;
+    padding: 3px 5px;
+}
+
+.chord-symbol {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+}
+
+.chord-degree {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+/* --- Detail Pane --- */
+.detail-pane {
+    background: var(--bg-detail);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    animation: slideUp 0.3s ease;
+    box-shadow: var(--shadow-lg);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-warm));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.copy-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+    border-color: var(--accent-primary);
+    background: rgba(124, 92, 252, 0.15);
+}
+
+.close-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.close-btn:hover {
+    color: var(--accent-rose);
+    border-color: var(--accent-rose);
+    background: rgba(251, 113, 133, 0.1);
+}
+
+.detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-section h3 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.detail-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-note-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    min-width: 56px;
+}
+
+.detail-note-name {
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.detail-note-degree {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    font-family: var(--font-mono);
+}
+
+.detail-note-semitone {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.step-pattern {
+    display: flex;
+    gap: 4px;
+}
+
+.step-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 26px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--accent-warm);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--radius-sm);
+}
+
+.detail-chords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-chord-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 12px;
+    background: rgba(96, 165, 250, 0.05);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    border-radius: var(--radius-md);
+    min-width: 56px;
+}
+
+.detail-chord-degree {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--accent-blue);
+}
+
+.detail-chord-symbol {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.detail-chord-quality {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}
+
+/* --- Visualizations --- */
+.detail-visualizations {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.viz-section {
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+}
+
+/* --- Inline Card Keyboard --- */
+.card-keyboard {
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+/* ============================================================
+   Piano Keyboard (div-based, responsive)
+   ============================================================ */
+
+/* Container — relative for absolute-positioned black keys */
+.pk-container {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    user-select: none;
+}
+
+.pk-full {
+    height: 120px;
+}
+
+.pk-compact {
+    height: 56px;
+}
+
+/* White keys sit in a flex row filling the container */
+.pk-whites {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Individual key base --- */
+.pk-key {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 4px;
+    transition: background var(--transition-fast), box-shadow var(--transition-fast);
+    cursor: pointer;
+}
+
+/* --- White key --- */
+.pk-white {
+    flex: 1;
+    height: 100%;
+    background: #e2e0ea;
+    border-right: 1px solid #bbb8c8;
+    border-bottom: 2px solid #c5c2d0;
+    border-radius: 0 0 3px 3px;
+}
+
+.pk-white:last-child {
+    border-right: none;
+}
+
+.pk-white:hover {
+    background: #d5d3e0;
+}
+
+/* White key — active (scale note) */
+.pk-white.pk-active {
+    background: var(--accent-blue);
+    border-bottom-color: #3b82f6;
+    box-shadow: inset 0 -4px 8px rgba(96, 165, 250, 0.25);
+}
+
+/* White key — root */
+.pk-white.pk-root {
+    background: var(--accent-primary);
+    border-bottom-color: #6d28d9;
+    box-shadow:
+        inset 0 -4px 8px rgba(124, 92, 252, 0.3),
+        0 0 10px rgba(124, 92, 252, 0.35);
+}
+
+/* --- Black key --- */
+.pk-black {
+    position: absolute;
+    top: 0;
+    height: 62%;
+    background: #1a1a28;
+    border-radius: 0 0 4px 4px;
+    border: 1px solid #0d0d14;
+    border-top: none;
+    z-index: 2;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.pk-black:hover {
+    background: #262636;
+}
+
+/* Black key — active (scale note) */
+.pk-black.pk-active {
+    background: #3b82f6;
+    border-color: #2563eb;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* Black key — root */
+.pk-black.pk-root {
+    background: var(--accent-primary);
+    border-color: #6d28d9;
+    box-shadow:
+        0 3px 8px rgba(124, 92, 252, 0.45),
+        0 0 12px rgba(124, 92, 252, 0.3);
+}
+
+/* --- Dot indicator on active/root keys --- */
+.pk-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.pk-compact .pk-dot {
+    width: 4px;
+    height: 4px;
+    bottom: 3px;
+}
+
+.pk-black .pk-dot {
+    bottom: 4px;
+}
+
+.pk-compact .pk-black .pk-dot {
+    bottom: 2px;
+}
+
+/* Chromatic Circle */
+.circle-bg {
+    fill: none;
+    stroke: var(--border-subtle);
+    stroke-width: 1;
+    stroke-dasharray: 4 2;
+}
+
+.circle-connector {
+    stroke: var(--accent-primary);
+    stroke-width: 1.5;
+    stroke-opacity: 0.35;
+}
+
+.circle-note {
+    fill: var(--bg-input);
+    stroke: var(--border-subtle);
+    stroke-width: 1;
+    transition: all var(--transition-fast);
+}
+
+.circle-note.active {
+    fill: var(--accent-primary);
+    stroke: var(--accent-secondary);
+    stroke-width: 1.5;
+}
+
+.circle-note.root {
+    fill: var(--accent-warm);
+    stroke: #fbbf24;
+    stroke-width: 2;
+}
+
+.circle-label {
+    font-size: 9px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    fill: var(--text-muted);
+    pointer-events: none;
+}
+
+.circle-label.active {
+    font-size: 10px;
+    font-weight: 700;
+    fill: #fff;
+}
+
+.circle-label.root {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #1a1a25;
+}

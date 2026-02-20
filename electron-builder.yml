@@ -1,0 +1,31 @@
+appId: com.scaleviewer.app
+productName: ScaleViewer
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+# Windows: portable exe + directory (no code signing needed)
+win:
+  target:
+    - target: portable
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+  artifactName: ScaleViewer-${version}-${arch}.${ext}
+# macOS: DMG
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  artifactName: ScaleViewer-${version}.${ext}
+  category: public.app-category.music
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
